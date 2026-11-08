@@ -1,27 +1,13 @@
 package model;
 
-/**
- * Responsibility: Menyimpan representasi data murni (POJO) dari satu mata kuliah.
- * Kelas ini TIDAK BOLEH mengandung logika bisnis atau manipulasi graf.
- */
 public class MataKuliah {
-    // TODO: Definisikan atribut mata kuliah sesuai spesifikasi berkas matakuliah.csv:
-    // - kode : String (contoh: "SO", "AL", "PLAN")
-    // - nama : String (contoh: "Sistem Operasi", "Aljabar Linear")
-    // - sks : int (contoh: 2, 3, 5)
-    // - semester : int (contoh: 1, 2, 3, 4, ...)
-    // - term : String ("Ganjil", "Genap", atau "Keduanya")
     private String kode;
     private String nama;
     private int sks;
     private int semester;
     private String term;
 
-    /**
-     * TODO: Konstruktor untuk menginisialisasi semua field mata kuliah.
-     */
     public MataKuliah(String kode, String nama, int sks, int semester, String term) {
-        // TODO: Isi inisialisasi atribut dengan parameter
         this.kode = kode;
         this.nama = nama;
         this.sks = sks;
@@ -29,35 +15,48 @@ public class MataKuliah {
         this.term = term;
     }
 
-    // TODO: Buat Getter untuk masing-masing atribut (getKode, getNama, getSks, getSemester, getTerm)
     public String getKode() {
         return kode;
+    }
+
+    public void setKode(String kode) {
+        this.kode = kode;
     }
 
     public String getNama() {
         return nama;
     }
 
+    public void setNama(String nama) {
+        this.nama = nama;
+    }
+
     public int getSks() {
         return sks;
+    }
+
+    public void setSks(int sks) {
+        this.sks = sks;
     }
 
     public int getSemester() {
         return semester;
     }
 
+    public void setSemester(int semester) {
+        this.semester = semester;
+    }
+
     public String getTerm() {
         return term;
     }
 
-    /**
-     * TODO: Override method toString() untuk memudahkan debugging atau print sederhana.
-     * Contoh format: "SO - Sistem Operasi (5 SKS)"
-     */
+    public void setTerm(String term) {
+        this.term = term;
+    }
+
     @Override
     public String toString() {
-        // TODO: Kembalikan representasi string yang informatif
         return kode + " " + nama + " " + sks + " SKS";
     }
 }
-
