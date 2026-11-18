@@ -1,12 +1,13 @@
 package io;
 
+import datastructure.HasilEvaluasiList;
+import datastructure.StringList;
 import model.HasilEvaluasiMK;
 import model.MataKuliah;
-import datastructure.MyLinkedList;
 
 public class OutputFormatter {
 
-    public void cetakHasil(MyLinkedList<HasilEvaluasiMK> hasilEvaluasi) {
+    public void cetakHasil(HasilEvaluasiList hasilEvaluasi) {
         System.out.println("Daftar MK yang bisa diambil:");
         int nomor = 1;
 
@@ -26,7 +27,7 @@ public class OutputFormatter {
             HasilEvaluasiMK hasil = hasilEvaluasi.get(i);
             if (hasil != null && !hasil.isBisaDiambil()) {
                 MataKuliah mk = hasil.getMataKuliah();
-                MyLinkedList<String> prasyarat = hasil.getPrasyaratBelumLulus();
+                StringList prasyarat = hasil.getPrasyaratBelumLulus();
                 StringBuilder builder = new StringBuilder();
 
                 if (prasyarat != null) {

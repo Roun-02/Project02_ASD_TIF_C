@@ -1,37 +1,38 @@
 package service;
 
-import datastructure.GraphNode;
-import datastructure.MyLinkedList;
-import datastructure.PrerequisiteDAG;
+import datastructure.HasilEvaluasiList;
+import datastructure.MataKuliahList;
+import datastructure.PrasyaratList;
+import datastructure.StringList;
 import model.HasilEvaluasiMK;
 import model.Mahasiswa;
 import model.MataKuliah;
 
 public class RekomendasiService {
-    private PrerequisiteDAG graph;
-    private PrerequisiteChecker checker;
+    private MataKuliahList daftarMK;
+    private PrasyaratList daftarPrasyarat;
+    private PrasyaratChecker checker;
 
-    public RekomendasiService(PrerequisiteDAG graph, PrerequisiteChecker checker) {
-        this.graph = graph;
+    public RekomendasiService(MataKuliahList daftarMK, PrasyaratList daftarPrasyarat, PrasyaratChecker checker) {
+        this.daftarMK = daftarMK;
+        this.daftarPrasyarat = daftarPrasyarat;
         this.checker = checker;
     }
 
-    public MyLinkedList<HasilEvaluasiMK> evaluasi(Mahasiswa mahasiswa) {
-        MyLinkedList<HasilEvaluasiMK> hasilList = new MyLinkedList<HasilEvaluasiMK>();
-        if (mahasiswa == null || graph == null || checker == null) {
+    public HasilEvaluasiList evaluasi(Mahasiswa mahasiswa) {
+        HasilEvaluasiList hasilList = new HasilEvaluasiList();
+        if (mahasiswa == null || daftarMK == null || daftarPrasyarat == null || checker == null) {
             return hasilList;
         }
 
         String semesterTarget = mahasiswa.getSemesterTarget();
-        MyLinkedList<GraphNode> allNodes = graph.getAllNodes();
 
-        for (int i = 0; i < allNodes.size(); i++) {
-            GraphNode node = allNodes.get(i);
-            if (node == null || node.getMataKuliah() == null) {
+        for (int i = 0; i < daftarMK.size(); i++) {
+            MataKuliah mk = daftarMK.get(i);
+            if (mk == null) {
                 continue;
             }
 
-            MataKuliah mk = node.getMataKuliah();
             String term = mk.getTerm();
             boolean tersedia = term != null
                     && (term.equalsIgnoreCase("Keduanya") || term.equalsIgnoreCase(semesterTarget));
@@ -44,16 +45,15 @@ public class RekomendasiService {
                 continue;
             }
 
-            MyLinkedList<String> unmetPrereqs;
+            StringList unmetPrereqs;
             if (isSkripsi(mk)) {
-                unmetPrereqs = checker.cariMKWajibBelumLulus(allNodes, node, mahasiswa);
+                unmetPrereqs = checker.cariMKWajibBelumLulus(daftarMK, mk.getKode(), mahasiswa);
             } else {
-                unmetPrereqs = checker.cariPrasyaratBelumLulus(node, mahasiswa);
+                unmetPrereqs = checker.cariPrasyaratBelumLulus(mk.getKode(), daftarPrasyarat, mahasiswa);
             }
 
             boolean bisaDiambil = unmetPrereqs.isEmpty();
-            HasilEvaluasiMK hasil = new HasilEvaluasiMK(mk, bisaDiambil, unmetPrereqs);
-            hasilList.add(hasil);
+            hasilList.add(new HasilEvaluasiMK(mk, bisaDiambil, unmetPrereqs));
         }
 
         return hasilList;

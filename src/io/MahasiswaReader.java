@@ -4,7 +4,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import datastructure.MyLinkedList;
+import datastructure.StringList;
 import model.Mahasiswa;
 
 public class MahasiswaReader {
@@ -15,7 +15,7 @@ public class MahasiswaReader {
         }
 
         String semesterTarget = "";
-        MyLinkedList<String> daftarMKLulus = new MyLinkedList<String>();
+        StringList daftarMKLulus = new StringList();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             String line;

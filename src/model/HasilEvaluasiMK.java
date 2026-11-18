@@ -1,16 +1,16 @@
 package model;
 
-import datastructure.MyLinkedList;
+import datastructure.StringList;
 
 public class HasilEvaluasiMK {
     private MataKuliah mataKuliah;
     private boolean bisaDiambil;
-    private MyLinkedList<String> prasyaratBelumLulus;
+    private StringList prasyaratBelumLulus;
 
-    public HasilEvaluasiMK(MataKuliah mataKuliah, boolean bisaDiambil, MyLinkedList<String> prasyaratBelumLulus) {
+    public HasilEvaluasiMK(MataKuliah mataKuliah, boolean bisaDiambil, StringList prasyaratBelumLulus) {
         this.mataKuliah = mataKuliah;
         this.bisaDiambil = bisaDiambil;
-        this.prasyaratBelumLulus = (prasyaratBelumLulus != null) ? prasyaratBelumLulus : new MyLinkedList<String>();
+        this.prasyaratBelumLulus = (prasyaratBelumLulus != null) ? prasyaratBelumLulus : new StringList();
     }
 
     public MataKuliah getMataKuliah() {
@@ -21,7 +21,7 @@ public class HasilEvaluasiMK {
         return bisaDiambil;
     }
 
-    public MyLinkedList<String> getPrasyaratBelumLulus() {
+    public StringList getPrasyaratBelumLulus() {
         return prasyaratBelumLulus;
     }
 }

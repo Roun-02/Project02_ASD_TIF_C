@@ -19,40 +19,20 @@ public class MataKuliah {
         return kode;
     }
 
-    public void setKode(String kode) {
-        this.kode = kode;
-    }
-
     public String getNama() {
         return nama;
-    }
-
-    public void setNama(String nama) {
-        this.nama = nama;
     }
 
     public int getSks() {
         return sks;
     }
 
-    public void setSks(int sks) {
-        this.sks = sks;
-    }
-
     public int getSemester() {
         return semester;
     }
 
-    public void setSemester(int semester) {
-        this.semester = semester;
-    }
-
     public String getTerm() {
         return term;
-    }
-
-    public void setTerm(String term) {
-        this.term = term;
     }
 
     @Override
@@ -60,3 +40,4 @@ public class MataKuliah {
         return kode + " " + nama + " " + sks + " SKS";
     }
 }
+

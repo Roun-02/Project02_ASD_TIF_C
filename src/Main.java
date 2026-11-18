@@ -1,13 +1,12 @@
-import datastructure.MyLinkedList;
-import datastructure.PrerequisiteDAG;
+import datastructure.HasilEvaluasiList;
+import datastructure.MataKuliahList;
+import datastructure.PrasyaratList;
 import io.MahasiswaReader;
 import io.MatakuliahReader;
 import io.OutputFormatter;
 import io.PrasyaratReader;
-import model.HasilEvaluasiMK;
 import model.Mahasiswa;
-import model.MataKuliah;
-import service.PrerequisiteChecker;
+import service.PrasyaratChecker;
 import service.RekomendasiService;
 
 public class Main {
@@ -24,23 +23,18 @@ public class Main {
             mhsFilePath = args[2];
         }
 
-        PrerequisiteDAG graph = new PrerequisiteDAG();
-
         MatakuliahReader mkReader = new MatakuliahReader();
-        MyLinkedList<MataKuliah> daftarMK = mkReader.bacaFile(mkFilePath);
-        for (int i = 0; i < daftarMK.size(); i++) {
-            graph.addCourse(daftarMK.get(i));
-        }
+        MataKuliahList daftarMK = mkReader.bacaFile(mkFilePath);
 
         PrasyaratReader prasyaratReader = new PrasyaratReader();
-        prasyaratReader.bacaDanBangunRelasi(prasyaratFilePath, graph);
+        PrasyaratList daftarPrasyarat = prasyaratReader.bacaFile(prasyaratFilePath);
 
         MahasiswaReader mhsReader = new MahasiswaReader();
         Mahasiswa mhs = mhsReader.bacaFile(mhsFilePath);
 
-        PrerequisiteChecker checker = new PrerequisiteChecker();
-        RekomendasiService service = new RekomendasiService(graph, checker);
-        MyLinkedList<HasilEvaluasiMK> hasil = service.evaluasi(mhs);
+        PrasyaratChecker checker = new PrasyaratChecker();
+        RekomendasiService service = new RekomendasiService(daftarMK, daftarPrasyarat, checker);
+        HasilEvaluasiList hasil = service.evaluasi(mhs);
 
         OutputFormatter formatter = new OutputFormatter();
         formatter.cetakHasil(hasil);

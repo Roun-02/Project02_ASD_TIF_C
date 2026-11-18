@@ -1,21 +1,21 @@
 package model;
 
-import datastructure.MyLinkedList;
+import datastructure.StringList;
 
 public class Mahasiswa {
     private String semesterTarget;
-    private MyLinkedList<String> daftarMKLulus;
+    private StringList daftarMKLulus;
 
-    public Mahasiswa(String semesterTarget, MyLinkedList<String> daftarMKLulus) {
+    public Mahasiswa(String semesterTarget, StringList daftarMKLulus) {
         this.semesterTarget = (semesterTarget != null) ? semesterTarget : "";
-        this.daftarMKLulus = (daftarMKLulus != null) ? daftarMKLulus : new MyLinkedList<String>();
+        this.daftarMKLulus = (daftarMKLulus != null) ? daftarMKLulus : new StringList();
     }
 
     public String getSemesterTarget() {
         return semesterTarget;
     }
 
-    public MyLinkedList<String> getDaftarMKLulus() {
+    public StringList getDaftarMKLulus() {
         return daftarMKLulus;
     }
 
