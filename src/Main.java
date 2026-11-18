@@ -40,4 +40,3 @@ public class Main {
         formatter.cetakHasil(hasil);
     }
 }
-
