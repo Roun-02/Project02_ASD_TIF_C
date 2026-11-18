@@ -44,12 +44,28 @@ public class RekomendasiService {
                 continue;
             }
 
-            MyLinkedList<String> unmetPrereqs = checker.cariPrasyaratBelumLulus(node, mahasiswa);
+            MyLinkedList<String> unmetPrereqs;
+            if (isSkripsi(mk)) {
+                unmetPrereqs = checker.cariMKWajibBelumLulus(allNodes, node, mahasiswa);
+            } else {
+                unmetPrereqs = checker.cariPrasyaratBelumLulus(node, mahasiswa);
+            }
+
             boolean bisaDiambil = unmetPrereqs.isEmpty();
             HasilEvaluasiMK hasil = new HasilEvaluasiMK(mk, bisaDiambil, unmetPrereqs);
             hasilList.add(hasil);
         }
 
         return hasilList;
+    }
+
+    private boolean isSkripsi(MataKuliah mk) {
+        if (mk == null) {
+            return false;
+        }
+        String kode = mk.getKode();
+        String nama = mk.getNama();
+        return (kode != null && kode.equalsIgnoreCase("SKR"))
+                || (nama != null && nama.equalsIgnoreCase("Skripsi"));
     }
 }

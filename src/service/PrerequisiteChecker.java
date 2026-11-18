@@ -17,6 +17,33 @@ public class PrerequisiteChecker {
         return unmetPrereqs;
     }
 
+    public MyLinkedList<String> cariMKWajibBelumLulus(MyLinkedList<GraphNode> allNodes, GraphNode targetNode,
+            Mahasiswa mahasiswa) {
+        MyLinkedList<String> unmetCourses = new MyLinkedList<String>();
+        if (allNodes == null || targetNode == null || targetNode.getMataKuliah() == null || mahasiswa == null) {
+            return unmetCourses;
+        }
+
+        String targetKode = targetNode.getMataKuliah().getKode();
+        for (int i = 0; i < allNodes.size(); i++) {
+            GraphNode node = allNodes.get(i);
+            if (node == null || node.getMataKuliah() == null) {
+                continue;
+            }
+
+            String kode = node.getMataKuliah().getKode();
+            if (kode == null || kode.equalsIgnoreCase(targetKode)) {
+                continue;
+            }
+
+            if (!mahasiswa.isLulus(kode) && !unmetCourses.contains(kode)) {
+                unmetCourses.add(kode);
+            }
+        }
+
+        return unmetCourses;
+    }
+
     private void telusuriPrasyarat(GraphNode currentNode, Mahasiswa mahasiswa, MyLinkedList<String> unmetList,
             MyLinkedList<GraphNode> visited) {
         MyLinkedList<GraphNode> prereqs = currentNode.getPrerequisites();
