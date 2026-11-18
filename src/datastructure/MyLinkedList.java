@@ -2,10 +2,12 @@ package datastructure;
 
 public class MyLinkedList<T> {
     private MyNode<T> head;
+    private MyNode<T> tail;
     private int size;
 
     public MyLinkedList() {
         this.head = null;
+        this.tail = null;
         this.size = 0;
     }
 
@@ -13,12 +15,10 @@ public class MyLinkedList<T> {
         MyNode<T> newNode = new MyNode<T>(data);
         if (head == null) {
             head = newNode;
+            tail = newNode;
         } else {
-            MyNode<T> current = head;
-            while (current.next != null) {
-                current = current.next;
-            }
-            current.next = newNode;
+            tail.next = newNode;
+            tail = newNode;
         }
         size++;
     }

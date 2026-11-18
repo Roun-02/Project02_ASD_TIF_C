@@ -9,6 +9,13 @@ import datastructure.PrerequisiteDAG;
 public class PrasyaratReader {
 
     public void bacaDanBangunRelasi(String filePath, PrerequisiteDAG graph) {
+        if (filePath == null || filePath.trim().isEmpty()) {
+            throw new IllegalArgumentException("Path berkas prasyarat tidak boleh kosong");
+        }
+        if (graph == null) {
+            throw new IllegalArgumentException("Graph tidak boleh null");
+        }
+
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
             reader.readLine();
 

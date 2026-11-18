@@ -7,8 +7,8 @@ public class Mahasiswa {
     private MyLinkedList<String> daftarMKLulus;
 
     public Mahasiswa(String semesterTarget, MyLinkedList<String> daftarMKLulus) {
-        this.semesterTarget = semesterTarget;
-        this.daftarMKLulus = daftarMKLulus;
+        this.semesterTarget = (semesterTarget != null) ? semesterTarget : "";
+        this.daftarMKLulus = (daftarMKLulus != null) ? daftarMKLulus : new MyLinkedList<String>();
     }
 
     public String getSemesterTarget() {
@@ -20,6 +20,9 @@ public class Mahasiswa {
     }
 
     public boolean isLulus(String kodeMK) {
+        if (kodeMK == null || daftarMKLulus == null) {
+            return false;
+        }
         return daftarMKLulus.contains(kodeMK);
     }
 }

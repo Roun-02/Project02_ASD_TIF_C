@@ -1,39 +1,49 @@
 package io;
 
-import model.Mahasiswa;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import datastructure.MyLinkedList;
+import model.Mahasiswa;
 
-/**
- * Responsibility: Membaca berkas teks data mahasiswa (`mhs_xx.txt`) dan membuat objek Mahasiswa.
- * Format file:
- * baris 1: semester_berikutnya=genap (atau ganjil)
- * baris 2: lulus=RPL,PDAS,PKK,AOK,... (dipisahkan koma ',')
- */
 public class MahasiswaReader {
 
-    /**
-     * TODO: Membaca file data mahasiswa dan mengembalikan objek Mahasiswa.
-     * Algoritma:
-     * 1. Buka file menggunakan BufferedReader.
-     * 2. Siapkan variabel:
-     *    - String semesterTarget = "";
-     *    - MyLinkedList<String> daftarMKLulus = new MyLinkedList<>();
-     * 3. Loop baris:
-     *    - Baris yang diawali "semester_berikutnya=":
-     *      Ambil string setelah tanda '=' (misal: "genap" atau "ganjil"), lakukan .trim().toLowerCase().
-     *    - Baris yang diawali "lulus=":
-     *      Ambil substring setelah tanda '='.
-     *      Split string tersebut dengan koma ','.
-     *      Untuk setiap kode MK hasil split, tambahkan kode.trim() ke daftarMKLulus.add(kode).
-     * 4. Tutup reader.
-     * 5. Buat dan return: new Mahasiswa(semesterTarget, daftarMKLulus).
-     *
-     * @param filePath path relatif atau absolut menuju mhs_xx.txt
-     * @return objek Mahasiswa yang sudah terisi profilnya
-     */
     public Mahasiswa bacaFile(String filePath) {
-        // TODO: Implementasikan pembacaan dan parsing file mhs_xx.txt
-        return null;
+        if (filePath == null || filePath.trim().isEmpty()) {
+            throw new IllegalArgumentException("Path berkas mahasiswa tidak boleh kosong");
+        }
+
+        String semesterTarget = "";
+        MyLinkedList<String> daftarMKLulus = new MyLinkedList<String>();
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                if (line.isEmpty()) {
+                    continue;
+                }
+
+                if (line.startsWith("semester_berikutnya=")) {
+                    semesterTarget = line.substring("semester_berikutnya=".length()).trim().toLowerCase();
+                } else if (line.startsWith("lulus=")) {
+                    String lulusData = line.substring("lulus=".length()).trim();
+                    if (!lulusData.isEmpty()) {
+                        String[] codes = lulusData.split(",");
+                        for (int i = 0; i < codes.length; i++) {
+                            String kode = codes[i].trim();
+                            if (!kode.isEmpty() && !daftarMKLulus.contains(kode)) {
+                                daftarMKLulus.add(kode);
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("Gagal membaca berkas mahasiswa: " + filePath, e);
+        }
+
+        return new Mahasiswa(semesterTarget, daftarMKLulus);
     }
 }
-

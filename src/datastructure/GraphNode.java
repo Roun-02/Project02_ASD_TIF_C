@@ -14,12 +14,18 @@ public class GraphNode {
     }
 
     public void addPrerequisite(GraphNode node) {
+        if (node == null || node == this) {
+            return;
+        }
         if (!prerequisites.contains(node)) {
             prerequisites.add(node);
         }
     }
 
     public void addSuccessor(GraphNode node) {
+        if (node == null || node == this) {
+            return;
+        }
         if (!successors.contains(node)) {
             successors.add(node);
         }

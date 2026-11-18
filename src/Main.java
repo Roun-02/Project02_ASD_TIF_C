@@ -10,47 +10,39 @@ import model.MataKuliah;
 import service.PrerequisiteChecker;
 import service.RekomendasiService;
 
-/**
- * Responsibility: Sebagai Entry Point aplikasi (Main Runner).
- * Bertugas mengoordinasikan eksekusi program:
- * 1. Menentukan path file input (matakuliah.csv, prasyarat.csv, mhs_xx.txt).
- * 2. Menginstansiasi dan memanggil Reader untuk memuat data ke dalam struktur data DAG.
- * 3. Menjalankan RekomendasiService untuk mengevaluasi rekomendasi.
- * 4. Memanggil OutputFormatter untuk mencetak hasil akhir ke layar.
- */
 public class Main {
     public static void main(String[] args) {
-        // TODO: 1. Tentukan path file input yang akan digunakan
-        // String mkFilePath = "assets/matakuliah.csv";
-        // String prasyaratFilePath = "assets/prasyarat.csv";
-        // String mhsFilePath = (args.length > 0) ? args[0] : "assets/mhs_01.txt";
+        String mkFilePath = "assets/matakuliah.csv";
+        String prasyaratFilePath = "assets/prasyarat.csv";
+        String mhsFilePath = "assets/mhs_01.txt";
 
-        // TODO: 2. Inisialisasi struktur data DAG
-        // PrerequisiteDAG graph = new PrerequisiteDAG();
+        if (args.length == 1) {
+            mhsFilePath = args[0];
+        } else if (args.length >= 3) {
+            mkFilePath = args[0];
+            prasyaratFilePath = args[1];
+            mhsFilePath = args[2];
+        }
 
-        // TODO: 3. Baca berkas matakuliah.csv dan daftarkan semua mata kuliah ke dalam DAG
-        // MatakuliahReader mkReader = new MatakuliahReader();
-        // MyLinkedList<MataKuliah> daftarMK = mkReader.bacaFile(mkFilePath);
-        // for (int i = 0; i < daftarMK.size(); i++) {
-        //     graph.addCourse(daftarMK.get(i));
-        // }
+        PrerequisiteDAG graph = new PrerequisiteDAG();
 
-        // TODO: 4. Baca berkas prasyarat.csv dan bangun relasi sisi berarah (edge) pada DAG
-        // PrasyaratReader prasyaratReader = new PrasyaratReader();
-        // prasyaratReader.bacaDanBangunRelasi(prasyaratFilePath, graph);
+        MatakuliahReader mkReader = new MatakuliahReader();
+        MyLinkedList<MataKuliah> daftarMK = mkReader.bacaFile(mkFilePath);
+        for (int i = 0; i < daftarMK.size(); i++) {
+            graph.addCourse(daftarMK.get(i));
+        }
 
-        // TODO: 5. Baca berkas mhs_xx.txt untuk mendapatkan data profil mahasiswa
-        // MahasiswaReader mhsReader = new MahasiswaReader();
-        // Mahasiswa mhs = mhsReader.bacaFile(mhsFilePath);
+        PrasyaratReader prasyaratReader = new PrasyaratReader();
+        prasyaratReader.bacaDanBangunRelasi(prasyaratFilePath, graph);
 
-        // TODO: 6. Jalankan evaluasi rekomendasi menggunakan Service
-        // PrerequisiteChecker checker = new PrerequisiteChecker();
-        // RekomendasiService service = new RekomendasiService(graph, checker);
-        // MyLinkedList<HasilEvaluasiMK> hasil = service.evaluasi(mhs);
+        MahasiswaReader mhsReader = new MahasiswaReader();
+        Mahasiswa mhs = mhsReader.bacaFile(mhsFilePath);
 
-        // TODO: 7. Cetak hasil rekomendasi sesuai format standar
-        // OutputFormatter formatter = new OutputFormatter();
-        // formatter.cetakHasil(hasil);
+        PrerequisiteChecker checker = new PrerequisiteChecker();
+        RekomendasiService service = new RekomendasiService(graph, checker);
+        MyLinkedList<HasilEvaluasiMK> hasil = service.evaluasi(mhs);
 
+        OutputFormatter formatter = new OutputFormatter();
+        formatter.cetakHasil(hasil);
     }
 }
