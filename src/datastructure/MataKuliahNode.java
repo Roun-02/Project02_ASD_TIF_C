@@ -11,3 +11,4 @@ public class MataKuliahNode {
         this.next = null;
     }
 }
+

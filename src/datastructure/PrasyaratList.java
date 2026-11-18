@@ -44,3 +44,4 @@ public class PrasyaratList {
         return size == 0 || head == null;
     }
 }
+

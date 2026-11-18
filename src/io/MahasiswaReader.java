@@ -47,3 +47,4 @@ public class MahasiswaReader {
         return new Mahasiswa(semesterTarget, daftarMKLulus);
     }
 }
+

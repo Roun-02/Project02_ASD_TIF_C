@@ -11,3 +11,4 @@ public class PrasyaratNode {
         this.next = null;
     }
 }
+

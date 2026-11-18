@@ -69,3 +69,4 @@ public class RekomendasiService {
                 || (nama != null && nama.equalsIgnoreCase("Skripsi"));
     }
 }
+

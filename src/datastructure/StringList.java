@@ -53,3 +53,4 @@ public class StringList {
         return size == 0 || head == null;
     }
 }
+

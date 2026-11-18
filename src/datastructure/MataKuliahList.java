@@ -44,3 +44,4 @@ public class MataKuliahList {
         return size == 0 || head == null;
     }
 }
+

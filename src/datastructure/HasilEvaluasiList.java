@@ -44,3 +44,4 @@ public class HasilEvaluasiList {
         return size == 0 || head == null;
     }
 }
+
