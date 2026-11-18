@@ -1,5 +1,10 @@
 # Sistem Rekomendasi Pengambilan Mata Kuliah
 
+## Nama Anggota Kelompok : 
+
+- **Roganda Tua Tampubolon - 255150201111017**
+- **I Putu Nara Surya Wibawa - 255150200111027**
+- **Jogi Christian Siburian - 255150200111003**
 
 
 ## Deskripsi Proyek
